@@ -31,3 +31,24 @@ Past literature has disagreed on whether behavioral responses should be elicited
 
 ## Outcome measures
 - P300 ERP waveform derived from contrasting between target and distractor trials
+
+## Check a completed run before averaging
+
+The [optional checker](examples/check_tones.py) reads `tone_is_oddball` from the PsychoPy CSV. It expects 20 groups of five tones, each starting with a regular tone and containing one oddball in positions 2–5. This can catch problems even when the totals are 80 and 20.
+
+```sh
+python examples/check_tones.py run.csv
+python examples/check_tones.py run.csv --markers markers.txt
+python -m unittest discover -s examples
+```
+
+For the optional order check, put the tone codes from one recording in a text file, one integer per line. Use 41 (regular, 440 Hz) and 42 (oddball, 880 Hz) in recorded order. Exclude task and block markers. This checks order only. It cannot verify acoustic onset or marker latency.
+
+To share what the codes mean without sharing trial data, use a separate Python 3.10+ environment. The two commands below write a new [SSTIM](https://w3id.org/sstim) Turtle file after checking the CSV. The first export downloads the public validation rules.
+
+```sh
+python -m pip install sstim==0.5.1
+python examples/check_tones.py run.csv --key tones.ttl
+```
+
+The example identifiers are scoped to this task. Each record pairs one code with a configured frequency and a 200 ms duration. Update the example constants if you change the Builder settings.
